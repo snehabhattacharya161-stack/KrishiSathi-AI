@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ks-forest: #1b4332;
+    --ks-forest-dark: #122e22;
+    --ks-leaf: #2d6a4f;
+    --ks-mint: #52b788;
+    --ks-cream: #faf7f0;
+    --ks-sand: #f0eadc;
+    --ks-border: #dcd4c0;
+    --ks-ink: #1f241d;
+    --ks-muted: #596054;
+  }
+
+  html {
+    font-family: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--ks-cream);
+    color: var(--ks-ink);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 1em);
+  }
+
+  :focus-visible {
+    outline: 3px solid #2d6a4f;
+    outline-offset: 2px;
+  }
+}
+
+/* Native <dialog> modal scroll containment per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: 90dvh;
+  max-width: min(94vw, 34rem);
+  border: none;
+  border-radius: 1.25rem;
+  padding: 0;
+  background: transparent;
+}
+
+dialog::backdrop {
+  background: rgba(18, 46, 34, 0.55);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.low-bandwidth * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
