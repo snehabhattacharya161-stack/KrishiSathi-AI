@@ -84,28 +84,48 @@ npm install
 cd ..
 ```
 
-## 8. Environment Variables
+## 8. Configuring API Keys & Production Backend URL (Securely)
 
-Copy `backend/.env.example` to `backend/.env` and set your keys:
+### F. Configuring Backend API Keys Securely
+Keep all secrets strictly on the FastAPI server (`backend/.env`). **Never** place `GENIFFY_API_KEY` or `GEMINI_API_KEY` into `frontend/` or `desktop/`.
+
+Copy `backend/.env.example` to `backend/.env`:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+
+Fill in `backend/.env`:
 
 ```env
 GENIFFY_API_KEY=your_geniffy_api_key_here
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-2.5-flash
 DATABASE_URL=sqlite:///./krishisathi.db
+CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,https://localhost,capacitor://localhost,http://localhost
+CORS_ALLOW_ALL=true
 ```
 
 Never commit `.env` files. `.gitignore` excludes all `.env` files and `*.db` files.
 
-## 9. Running Locally
+### E. Configuring the Production Backend URL (Android & Windows)
+Mobile APKs and Windows desktop apps cannot reach `localhost` on another device. Set your hosted HTTPS FastAPI URL before building native targets (`frontend/.env.production` or PowerShell env var):
 
-Start the **Backend** (Terminal 1, from repo root):
+```powershell
+$env:VITE_API_BASE_URL = "https://api.krishisathi.example.com"
+```
+
+Users can also inspect or override the backend URL inside **Privacy & Settings (গোপনীয়তা ও সেটিংস) → Backend API Server URL**.
+
+## 9. Running & Building Applications (Windows PowerShell)
+
+### B. Running the FastAPI Backend
 
 ```powershell
 backend/.venv/Scripts/python.exe -m uvicorn backend.main:app --reload --port 8000
 ```
 
-Start the **Frontend** (Terminal 2):
+### A. Running the Web Development Version
 
 ```powershell
 cd frontend
@@ -113,9 +133,52 @@ npm run dev
 ```
 
 Open:
-- **Frontend App:** `http://localhost:5173`
+- **Frontend Web/PWA App:** `http://localhost:5173`
 - **Backend API Docs:** `http://localhost:8000/docs`
 - **Health Check:** `http://localhost:8000/api/health`
+
+### C. Building the Android APK (Capacitor)
+
+Prerequisites for compiling the final `.apk` on Windows:
+- **Java JDK 21+** (`java -version`)
+- **Android Studio** with **Android SDK Platform 35 / Build-Tools** and `ANDROID_HOME` environment variable set (e.g. `C:\Users\<User>\AppData\Local\Android\Sdk`)
+
+```powershell
+# 1. Set production HTTPS backend URL
+$env:VITE_API_BASE_URL = "https://api.krishisathi.example.com"
+
+# 2. Build frontend (Capacitor target) and sync Android project
+cd frontend
+npm run cap:sync
+
+# 3. Build Debug APK with Gradle
+cd android
+.\gradlew.bat assembleDebug
+# Output: frontend\android\app\build\outputs\apk\debug\app-debug.apk
+```
+
+For a signed release APK/AAB, open `frontend/android` in Android Studio (`npx cap open android`) or run `.\gradlew.bat assembleRelease` with your keystore config.
+
+### D. Building the Windows EXE Installer (Electron)
+
+```powershell
+# 1. Set production HTTPS backend URL
+$env:VITE_API_BASE_URL = "https://api.krishisathi.example.com"
+
+# 2. Build renderer bundle and Windows NSIS EXE installer
+cd desktop
+npm run build:exe
+# Output: desktop\dist-electron\KrishiSathi-AI-Setup-1.0.0.exe
+```
+
+To run the Electron desktop app directly in local test mode:
+
+```powershell
+cd frontend
+npm run build:electron
+cd ..\desktop
+npm run dev
+```
 
 ## 10. 4-Stage Demo Instructions (Save → Return → Retrieve → Continue)
 

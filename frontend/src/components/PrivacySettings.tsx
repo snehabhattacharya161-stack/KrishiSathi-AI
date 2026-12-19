@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { ShieldAlert, Trash2, Volume2, Wifi, Languages, BrainCircuit } from 'lucide-react';
+import { ShieldAlert, Trash2, Volume2, Wifi, Languages, BrainCircuit, Server } from 'lucide-react';
+import { getApiBaseUrl, setApiBaseUrlOverride } from '../api';
 import type { Farmer, Language } from '../types';
 import { t } from '../i18n';
 
@@ -33,6 +34,8 @@ export const PrivacySettings: React.FC<PrivacySettingsProps> = ({
   const forgetDialogRef = useRef<HTMLDialogElement | null>(null);
   const [forgetting, setForgetting] = useState(false);
   const [forgetMessage, setForgetMessage] = useState<string | null>(null);
+  const [backendUrlInput, setBackendUrlInput] = useState(getApiBaseUrl());
+  const [backendUrlSaved, setBackendUrlSaved] = useState(false);
 
   const handleConfirmForget = async () => {
     setForgetting(true);
@@ -196,6 +199,56 @@ export const PrivacySettings: React.FC<PrivacySettingsProps> = ({
             />
           </div>
         </div>
+      </section>
+
+      {/* Backend Server URL (for Mobile APK / Desktop EXE) */}
+      <section className="rounded-2xl bg-white border border-[#DCD4C0] p-5 space-y-3 shadow-sm">
+        <div className="flex items-center gap-2.5">
+          <Server className="w-5 h-5 text-[#2D6A4F]" aria-hidden="true" />
+          <div>
+            <h2 className="font-bold text-[#1F241D]">
+              {t(lang, 'ব্যাকএন্ড সার্ভার URL', 'Backend API Server URL')}
+            </h2>
+            <p className="text-xs text-[#596054]">
+              {t(
+                lang,
+                'মোবাইল বা ডেস্কটপ অ্যাপের জন্য আপনার হোস্ট করা HTTPS FastAPI সার্ভারের ঠিকানা দিন।',
+                'Hosted HTTPS FastAPI server URL used by Android APK and Windows desktop builds.'
+              )}
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <label htmlFor="setting-backend-url" className="visually-hidden">
+            {t(lang, 'ব্যাকএন্ড সার্ভার URL', 'Backend API Server URL')}
+          </label>
+          <input
+            id="setting-backend-url"
+            type="url"
+            value={backendUrlInput}
+            onChange={(e) => {
+              setBackendUrlInput(e.target.value);
+              setBackendUrlSaved(false);
+            }}
+            placeholder="https://api.krishisathi.example.com"
+            className="min-h-11 flex-1 min-w-[220px] rounded-xl border border-[#B8B09C] px-3.5 bg-[#FAF7F0] text-sm"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              setApiBaseUrlOverride(backendUrlInput);
+              setBackendUrlSaved(true);
+            }}
+            className="min-h-11 px-4 rounded-xl bg-[#2D6A4F] hover:bg-[#1B4332] text-white text-sm font-semibold"
+          >
+            {t(lang, 'সংরক্ষণ', 'Save URL')}
+          </button>
+        </div>
+        {backendUrlSaved && (
+          <p role="status" className="text-xs font-semibold text-[#1B4332]">
+            {t(lang, 'সার্ভার URL সংরক্ষিত হয়েছে।', 'Backend URL saved.')}
+          </p>
+        )}
       </section>
 
       {/* Forget Me Danger Zone */}

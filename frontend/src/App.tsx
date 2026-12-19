@@ -413,7 +413,7 @@ export function App() {
   return (
     <div className={`min-h-screen bg-[#FAF7F0] text-[#1F241D] flex flex-col ${lowBandwidth ? 'low-bandwidth' : ''}`}>
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 bg-[#1B4332] text-white px-4 py-3 shadow-sm">
+      <header className="sticky top-0 z-30 bg-[#1B4332] text-white px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
@@ -658,7 +658,7 @@ export function App() {
       {role === 'farmer' && (
         <nav
           aria-label="Mobile quick navigation"
-          className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#DCD4C0] px-2 py-1.5 grid grid-cols-5 gap-1 shadow-lg"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#DCD4C0] px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-1 shadow-lg"
         >
           {(
             [

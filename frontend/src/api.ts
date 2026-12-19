@@ -17,6 +17,32 @@ import type {
 
 const TOKEN_KEY = 'krishisathi_access_token';
 const ROLE_KEY = 'krishisathi_role';
+const API_BASE_OVERRIDE_KEY = 'krishisathi_api_base_url';
+
+export function getApiBaseUrl(): string {
+  const override = (localStorage.getItem(API_BASE_OVERRIDE_KEY) || '').trim();
+  if (override) {
+    return override.replace(/\/+$/, '');
+  }
+  const envBase = (import.meta.env.VITE_API_BASE_URL || '').trim();
+  return envBase.replace(/\/+$/, '');
+}
+
+export function setApiBaseUrlOverride(url: string): void {
+  const clean = url.trim().replace(/\/+$/, '');
+  if (clean) {
+    localStorage.setItem(API_BASE_OVERRIDE_KEY, clean);
+  } else {
+    localStorage.removeItem(API_BASE_OVERRIDE_KEY);
+  }
+}
+
+export function buildApiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  const base = getApiBaseUrl();
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return base ? `${base}${normalizedPath}` : normalizedPath;
+}
 
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -47,7 +73,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const res = await fetch(path, { ...init, headers });
+  const res = await fetch(buildApiUrl(path), { ...init, headers });
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
     try {

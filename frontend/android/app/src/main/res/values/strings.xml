@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KrishiSathi AI</string>
+    <string name="title_activity_main">KrishiSathi AI</string>
+    <string name="package_name">com.krishisathi.ai</string>
+    <string name="custom_url_scheme">com.krishisathi.ai</string>
+</resources>

@@ -51,7 +51,7 @@ export const WelcomeOnboarding: React.FC<WelcomeOnboardingProps> = ({
 
   return (
     <div className="min-h-screen bg-[#FAF7F0] text-[#1F241D]">
-      <header className="bg-[#1B4332] text-white px-4 py-4 shadow-sm">
+      <header className="bg-[#1B4332] text-white px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4 shadow-sm">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-[#2D6A4F] flex items-center justify-center border border-[#74C69D]/30">

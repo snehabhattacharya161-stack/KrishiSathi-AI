@@ -1,0 +1,53 @@
+{
+  "name": "krishisathi-ai-desktop",
+  "version": "1.0.0",
+  "description": "KrishiSathi AI (কৃষিসাথী AI) Windows Desktop Application",
+  "main": "main.cjs",
+  "author": "KrishiSathi AI Team",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron .",
+    "build:exe": "npm --prefix ../frontend run build:electron && electron-builder --win nsis",
+    "build:dir": "npm --prefix ../frontend run build:electron && electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.krishisathi.ai",
+    "productName": "KrishiSathi AI",
+    "directories": {
+      "output": "dist-electron",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "package.json",
+      {
+        "from": "../frontend/dist",
+        "to": "renderer"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "KrishiSathi-AI-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KrishiSathi AI"
+    }
+  }
+}

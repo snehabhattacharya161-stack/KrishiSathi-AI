@@ -28,11 +28,16 @@ class Settings:
         ).strip()
         raw_origins = os.getenv(
             "CORS_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173",
+            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,https://localhost,capacitor://localhost,http://localhost",
         )
         self.cors_origins: List[str] = [
             o.strip() for o in raw_origins.split(",") if o.strip()
         ]
+        self.cors_allow_all: bool = os.getenv("CORS_ALLOW_ALL", "true").strip().lower() in (
+            "1",
+            "true",
+            "yes",
+        )
         self.timezone: str = "Asia/Kolkata"
 
     @property

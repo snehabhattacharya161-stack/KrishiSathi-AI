@@ -544,3 +544,19 @@ def test_crop_diary_followups_and_local_fallback_cycle(test_env):
     mem_after = client.get("/api/memory", headers=_auth_header(token)).json()
     assert mem_after["memories"] == []
 
+
+def test_mobile_and_desktop_cors_headers(test_env):
+    client, _ = test_env
+    # Capacitor Android WebView origin
+    res_cap = client.options(
+        "/api/health",
+        headers={"Origin": "https://localhost", "Access-Control-Request-Method": "GET"},
+    )
+    assert res_cap.status_code == 200
+    assert res_cap.headers.get("access-control-allow-origin") in ("*", "https://localhost")
+
+    # Electron file:// null origin
+    res_elec = client.get("/api/health", headers={"Origin": "null"})
+    assert res_elec.status_code == 200
+    assert res_elec.headers.get("access-control-allow-origin") == "*"
+

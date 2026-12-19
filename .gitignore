@@ -12,10 +12,16 @@ backend/.env
 frontend/.env
 *.local
 
-# Node / Frontend
+# Node / Frontend / Native Packaging
 frontend/node_modules/
 frontend/dist/
 frontend/dev-dist/
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
+desktop/node_modules/
+desktop/dist-electron/
 *.tsbuildinfo
 
 # Logs & OS
