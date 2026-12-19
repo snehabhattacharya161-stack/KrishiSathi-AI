@@ -483,9 +483,11 @@ def test_weather_api_success_and_failure_handling(test_env):
     assert any("বৃষ্টির সম্ভাবনা" in adv for adv in res_ok["farm_advisories"])
 
 
-def test_crop_diary_followups_and_local_fallback_cycle(test_env):
+def test_crop_diary_followups_and_local_fallback_cycle(test_env, monkeypatch):
     client, _ = test_env
-    # Runs without GENIFFY_API_KEY or GEMINI_API_KEY (demo_fallback mode)
+    # Force deterministic demo_fallback mode even when backend/.env holds live keys
+    monkeypatch.setattr(memory, "get_geniffy_client", lambda: None)
+    monkeypatch.setattr(advisor, "_get_gemini_client", lambda: None)
     token = client.post("/api/auth/demo-login", json={"farmer_id": "farmer_rahim"}).json()["access_token"]
 
     # Add diary entry
